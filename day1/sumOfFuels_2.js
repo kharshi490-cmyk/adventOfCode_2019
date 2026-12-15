@@ -3,6 +3,7 @@ const { masses } = require("./fuels");
 const getTotalFuel = (mass) => {
     const fuel = Math.floor(mass / 3) - 2;
     if (fuel <= 0) return 0;
+
     const sum = fuel + getTotalFuel(fuel);
     return sum;
 }

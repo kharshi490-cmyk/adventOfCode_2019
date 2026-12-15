@@ -29,6 +29,7 @@ const isVaildPassword = (string) => {
     }
 
     return Object.values(freqs).includes(1);
+    // return Object.values(getFrequencyTable(string)).includes(1);
     // return isDoublePresent;
 }
 

@@ -58,6 +58,7 @@ const getAllPoints = (vectors) => {
 
 const getIntersectingPoints = (route1, route2) => {
     const intersectingPoints = [];
+
     for (const ele of route1) {
         for (const ele2 of route2) {
             if (ele.x === ele2.x && ele.y === ele2.y)
@@ -81,4 +82,3 @@ const route2 = getAllPoints(vectors2);
 const intersectingPoints = getIntersectingPoints(route1, route2);
 
 console.log(Math.min(...getdistances(intersectingPoints)));
-

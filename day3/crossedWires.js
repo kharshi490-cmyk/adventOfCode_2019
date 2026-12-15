@@ -68,9 +68,8 @@ const getIntersectingPoints = (route1, route2) => {
     return intersectingPoints;
 }
 
-const getdistances = (points, center) => {
-    const { x: x1, y: y1 } = center;
-    return points.map(({ x, y }) => Math.abs(x - x1) + Math.abs(y - y1));
+const getdistances = (points) => {
+    return points.map(({ x, y }) => Math.abs(x) + Math.abs(y));
 }
 
 const vectors1 = getVectors(path1);
@@ -81,5 +80,5 @@ const route2 = getAllPoints(vectors2);
 
 const intersectingPoints = getIntersectingPoints(route1, route2);
 
-console.log(Math.min(...getdistances(intersectingPoints, { x: 0, y: 0 })));
+console.log(Math.min(...getdistances(intersectingPoints)));
 

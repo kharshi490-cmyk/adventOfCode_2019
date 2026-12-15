@@ -4,33 +4,32 @@ const max = 739105;
 const getFrequencyTable = (string) => {
     const freqs = {};
     for (let i = 0; i < string.length; i++) {
-        if (string[i] === string[i + 1]) {
-            freqs[string[i]] = string[i] in freqs ? freqs[string[i]] + 1 : 1;
-        }
+        freqs[string[i]] = string[i] in freqs ? freqs[string[i]] + 1 : 1;
     }
 
     return freqs;
 }
 
-const isVaildPassword = (string) => {
-    let isDoublePresent = false;
-    const freqs = {};
+const isInAsscending = (string) => {
     for (let j = 0; j < string.length - 1; j++) {
         if (string[j] > string[j + 1]) return false;
-
-        if (string[j] === string[j + 1]) {
-            freqs[string[j]] = string[j] in freqs ? freqs[string[j]] + 1 : 1;
-        }
-
-        // if (string[j - 1] !== string[j] &&
-        //     string[j] === string[j + 1] &&
-        //     string[j + 1] !== string[j + 2]) isDoublePresent = true;
-
     }
 
-    return Object.values(freqs).includes(1);
-    // return Object.values(getFrequencyTable(string)).includes(1);
-    // return isDoublePresent;
+    return true;
+}
+
+const hasDoublePresent = (string) => {
+    for (let j = 0; j < string.length - 1; j++) {
+        if (string[j - 1] !== string[j] &&
+            string[j] === string[j + 1] &&
+            string[j + 1] !== string[j + 2]) return true;
+    }
+
+    return false;
+}
+
+const isVaildPassword = (string) => {
+    return isInAsscending(string) && hasDoublePresent(string);
 }
 
 const passwordsWithinRange = () => {
@@ -44,3 +43,4 @@ const passwordsWithinRange = () => {
 }
 
 console.log(passwordsWithinRange());
+
